@@ -1,7 +1,6 @@
 # gestormedia
 Gestor de pelis y series
 
-<!-- pip install psycopg[binary] dj-database-url
 
 Gustavo Mesa Roldán
 21:39
@@ -17,4 +16,10 @@ except ImportError:
 
 Gustavo Mesa Roldán
 21:47
-ALLOWED_HOSTS = ["*.vercel.app", "localhost", "127.0.0.1"] -->
+ALLOWED_HOSTS = ["*.vercel.app", "localhost", "127.0.0.1"]
+
+UML
+
+Gestor pelis y series
+Peliculas, series, temporadas, episodios, actores, generos y listas personales
+
