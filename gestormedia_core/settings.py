@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 from pathlib import Path
 # Add these at the top of your settings.py
 import os
-from dotenv import load_dotenv
 from urllib.parse import urlparse, parse_qsl
 
 try:
@@ -48,6 +47,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    'web',
 ]
 
 MIDDLEWARE = [
