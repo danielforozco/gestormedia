@@ -7,7 +7,7 @@ Gestor pelis y series
 Peliculas, series, temporadas, episodios, actores, generos y listas personales
 
 CONTENTS:
-    - id                :   uuid
+    - id                :   uuid (PK)
     - title             :   longtext
     - description       :   longtext
     - release_date      :   date
@@ -15,8 +15,8 @@ CONTENTS:
     - type              :   series | movie
 
 SEASONS:
-    - id                :   uuid
-    - content_id        :   uuid
+    - id                :   uuid (PK)
+    - content_id        :   uuid (FK -> CONTENTS.id)
     - title             :   longtext
     - description       :   longtext
     - release_date      :   date
@@ -24,8 +24,8 @@ SEASONS:
     - season_number     :   int
 
 EPISODES:
-    - id                :   uuid
-    - season_id         :   uuid
+    - id                :   uuid (PK)
+    - season_id         :   uuid (FK -> SEASONS.id)
     - title             :   longtext
     - description       :   longtext
     - release_date      :   date
@@ -33,30 +33,38 @@ EPISODES:
     - episode_number    :   int
 
 GENRES:
-    - id                :   uuid
+    - id                :   uuid (PK)
     - name              :   longtext
 
 CONTENT_GENRES:
-    - content_id        :   uuid
-    - genre_id          :   uuid
+    - content_id        :   uuid (PK, FK -> CONTENTS.id)
+    - genre_id          :   uuid (PK, FK -> GENRES.id)
 
 ACTORS:
-    - id                :   uuid
+    - id                :   uuid (PK)
     - name              :   longtext
     - birth_date        :   date
     - nationality       :   longtext
 
 CONTENT_ACTORS:
-    - content_id        :   uuid
-    - actor_id          :   uuid
+    - content_id        :   uuid (PK, FK -> CONTENTS.id)
+    - actor_id          :   uuid (PK, FK -> ACTORS.id)
 
-PERSONAL_LISTS:
-    - id                :   uuid
-    - user_id           :   uuid 
+PROFILE:
+    - id                :   uuid (PK)
+    - name              :   longtext
+    - last_name         :   longtext
+    - phone             :   longtext
+    - email             :   longtext
+
+LISTS:
+    - id                :   uuid (PK)
+    - user_id           :   uuid (FK -> USERS.id)
     - name              :   longtext
     - description       :   longtext
     - creation_date     :   date
 
-PERSONAL_LIST_CONTENTS:
-    - personal_list_id  :   uuid
-    - content_id        :   uuid
+LIST_CONTENTS:
+    - personal_list_id  :   uuid (PK, FK -> LISTS.id)
+    - content_id        :   uuid (PK, FK -> CONTENTS.id)
+
