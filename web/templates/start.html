@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+    <h2>Bienvenido al Gestor de Media</h2>
+    <p class="text-center">Explora nuestra colección de contenido multimedia.</p>
+        <style>
+        .contenedor-svg {
+            background-color: #1e1e2e;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow-x: auto;
+        }
+        /* Mejora visual para la barra de herramientas flotante de mpld3 */
+        .mpld3-toolbar image {
+            filter: invert(1);
+            opacity: 0.8;
+        }
+    </style>
+    <div class="contenedor-svg">
+        {{ chart|safe }}
+    </div>
+{% endblock %}

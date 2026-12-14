@@ -7,7 +7,7 @@ from django.db import models
 
 class Genre(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.TextField()
+    name = models.CharField(max_length=100)
 
     class Meta:
         db_table = 'genre'
@@ -18,9 +18,9 @@ class Genre(models.Model):
 
 class Actor(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.TextField()
+    name = models.CharField(max_length=100)
     birth_date = models.DateField()
-    nationality = models.TextField()
+    nationality = models.CharField(max_length=100)
 
     class Meta:
         db_table = 'actor'
@@ -35,7 +35,7 @@ class Content(models.Model):
         SERIES = 'series', 'Series'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    title = models.TextField()
+    title = models.CharField(max_length=100)
     description = models.TextField()
     release_date = models.DateField()
     duration = models.PositiveIntegerField(help_text='Duration in minutes')
@@ -63,7 +63,7 @@ class Content(models.Model):
 class Season(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     content = models.ForeignKey(Content, on_delete=models.CASCADE, related_name='seasons')
-    title = models.TextField()
+    title = models.CharField(max_length=100)
     description = models.TextField()
     release_date = models.DateField()
     duration = models.PositiveIntegerField(help_text='Duration in minutes')
@@ -101,7 +101,7 @@ class Episode(models.Model):
 class ContentList(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='content_lists')
-    name = models.TextField()
+    name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
     creation_date = models.DateTimeField(default=timezone.localtime)
 
