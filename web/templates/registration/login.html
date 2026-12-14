@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+    <h2>Login de Usuario</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        {# Error general (ej: usuario o contraseña incorrectos) #}
+        {% if form.non_field_errors %}
+            <div style="color: red;">
+            <p>Usuario o contraseña incorrectos. Inténtalo de nuevo.</p>
+            {# Si prefieres el mensaje exacto de Django, usa: {{ form.non_field_errors }} #}
+            </div>
+        {% endif %}
+
+        <div>
+            <label for="id_username">Usuario:</label>
+            {{ form.username }}
+            {# Error específico del campo usuario (ej: campo vacío) #}
+            {% if form.username.errors %}
+            <span style="color: red;">{{ form.username.errors|striptags }}</span>
+            {% endif %}
+        </div>
+
+        <div>
+            <label for="id_password">Contraseña:</label>
+            {{ form.password }}
+            {# Error específico del campo contraseña #}
+            {% if form.password.errors %}
+            <span style="color: red;">{{ form.password.errors|striptags }}</span>
+            {% endif %}
+        </div>
+
+        <button type="submit">Entrar</button>
+    </form>
+    <a href="{% url 'register' %}">¿No tienes una cuenta? Regístrate aquí</a>
+{% endblock %}

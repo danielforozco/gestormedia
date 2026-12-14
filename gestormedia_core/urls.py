@@ -14,9 +14,25 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from web import views
 from django.contrib import admin
 from django.urls import path
+from web.forms import CustomLoginForm
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    path('', views.home, name='web'),
+
+    path("register/", views.register, name="register"),
+    path(
+        "login/",
+        auth_views.LoginView.as_view(
+            template_name="registration/login.html",
+            authentication_form=CustomLoginForm,
+        ),
+        name="login",),
+
+    path("logout/", auth_views.LogoutView.as_view(), name="logout")
 ]

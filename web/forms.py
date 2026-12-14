@@ -71,4 +71,20 @@ class ContentListForm(forms.ModelForm):
             'contents': forms.SelectMultiple(),
         }
 
+class CustomLoginForm(AuthenticationForm):
+    error_messages = {
+        "invalid_login": "Las credenciales no coinciden con ninguna cuenta.",
+        "inactive": "Esta cuenta está desactivada.",
+    }
 
+class CustomRegistroForm(UserCreationForm):
+    error_messages = {
+        "password_mismatch": "Las contraseñas que escribiste no son iguales.",
+    }
+
+def __init__(self, *args, **kwargs):
+    super().__init__(*args, **kwargs)
+    self.fields["username"].error_messages = {
+        "unique": "Ese nombre de usuario ya está ocupado.",
+        "required": "Debes elegir un nombre de usuario.",
+    }

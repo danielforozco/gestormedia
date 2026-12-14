@@ -10,5 +10,16 @@ from .models import Content, Genre, Actor, Season, Episode, ContentList
 from .forms import ContentForm, GenreForm, ActorForm, SeasonForm, EpisodeForm, ContentListForm
 
 # Main page view
-def start(request):
-    return render(request, 'start.html')
+def home(request):
+    return render(request, 'home.html')
+
+def register(request):
+  if request.method == "POST":
+    form = UserCreationForm(request.POST)
+    if form.is_valid():
+      user = form.save()
+      login(request, user)
+      return redirect("catalogo")
+  else:
+    form = UserCreationForm()
+  return render(request, "registration/register.html", {"form": form})
