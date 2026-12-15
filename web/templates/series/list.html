@@ -1,0 +1,39 @@
+<!-- HTML lista de todas las peliculas -->
+
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+    <h2>Lista de Series
+        <!-- {% if perms.catalogo.add_libro %}
+            <a href="/libro/nuevo/" class="btn btn-primary">+</a>
+        {% endif %} -->
+    </h2>
+     
+    {% if series|length == 0 %}
+        <p>No hay series disponibles.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Año</th>
+                    <th>Género</th>
+                    <!-- <th>Duración</th> -->
+                </tr>
+            </thead>
+            <tbody>
+                {% for series in series %}
+                    <tr>
+                        <td>{{ series.title }}</td>
+                        <td>{{ series.description }}</td>
+                        <td>{{ series.year }}</td>
+                        <td>{{ series.genre }}</td>
+                        <!-- <td>{{ series.duration }}</td> -->
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p>Total de series: {{ series|length }}</p>
+    {% endif %}
+
+{% endblock %}

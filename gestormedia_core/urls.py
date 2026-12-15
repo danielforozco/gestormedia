@@ -34,5 +34,9 @@ urlpatterns = [
         ),
         name="login",),
 
-    path("logout/", auth_views.LogoutView.as_view(), name="logout")
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+
+    path("movies/", views.view_movies, name="movies"),
+    
+    path("series/", views.view_series, name="series")
 ]

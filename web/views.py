@@ -19,7 +19,22 @@ def register(request):
     if form.is_valid():
       user = form.save()
       login(request, user)
-      return redirect("catalogo")
+      return redirect("web")
   else:
     form = UserCreationForm()
   return render(request, "registration/register.html", {"form": form})
+
+# View all movies
+def view_movies(request):
+    all_movies = Content.objects.filter(type='movie')
+    return render(request, 'movies/list.html', {'movies': all_movies})
+
+# View details of a specific movie
+def view_movie_detail(request, movie_id):
+    movie = get_object_or_404(Content, id=movie_id, type='movie')
+    return render(request, 'movies/detail.html', {'movie': movie})
+
+# View all series
+def view_series(request):
+    all_series = Content.objects.filter(type='series')
+    return render(request, 'series/list.html', {'series': all_series})

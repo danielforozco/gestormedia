@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+    <h2>Detalle de la Película</h2>
+    <div class="movie-detail">
+        <h3>{{ movie.title }}</h3>
+        <p><strong>Descripción:</strong> {{ movie.description }}</p>
+        <p><strong>Año:</strong> {{ movie.year }}</p>
+        <p><strong>Género:</strong> {{ movie.genre }}</p>
+        <p><strong>Duración:</strong> {{ movie.duration }} minutos</p>
+    </div>
+{% endblock %}
