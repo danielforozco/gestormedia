@@ -37,6 +37,7 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
 
     path("movies/", views.view_movies, name="movies"),
+    path("movie/<str:movie_id>/", views.view_movie_detail, name="movie_detail"),
     
     path("series/", views.view_series, name="series")
 ]
