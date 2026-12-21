@@ -1,41 +1,193 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>📖 Gestor de Media</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre contenido audiovisual, organiza tus películas y series favoritas, crea listas personalizadas y realiza seguimiento de lo que ves.">
+    <meta name="theme-color" content="#08090e">
+    <title>{% block title %}Gestor de Media{% endblock %}</title>
+
+    <!-- Tipografías modernas con fallbacks de sistema si no hay conexión -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos principal -->
     <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="icon" type="image/png" href="/static/img/favicon.png">
 </head>
-<body>
-    <header>
-        <h1><a href="/"><span>📖</span> Gestor de Media (Películas y Series)</a></h1>
-        <nav>
-            <ul>
-                <li><a href="/movies/">Películas</a></li>
-                <li><a href="/series/">Series</a></li>
-                <li><a href="/listas/">Listas</a></li>
-                {% if user.is_authenticated %}
-                    <li>
-                        <form action="{% url 'logout' %}" method="post">
-                            {% csrf_token %}
-                            <button type="submit">Cerrar sesión</button>
-                        </form>
-                    </li>
-                {% else %}
-                    <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
-                    <li><a href="{% url 'register' %}">Registrarse</a></li>
-                {% endif %}
-            </ul>
-        </nav>
-        {% if user.is_authenticated %}
-            Hola, {{ user.username }}!
-        {% endif %}
+<body class="{% block body_class %}{% endblock %}">
+
+    <!-- ======================================================
+         HEADER / BARRA DE NAVEGACIÓN
+         Sin logotipo, buscador, iconos ni enlaces extra.
+         Para visitantes muestra exclusivamente las 5 opciones.
+         ====================================================== -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <!-- Control de menú hamburguesa (solo visible en móvil) -->
+            <button
+                type="button"
+                class="nav-toggle"
+                id="nav-toggle"
+                aria-controls="main-nav"
+                aria-expanded="false"
+                aria-label="Abrir menú de navegación"
+            >
+                <span class="nav-toggle__line"></span>
+                <span class="nav-toggle__line"></span>
+                <span class="nav-toggle__line"></span>
+            </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+                <ul class="nav-group nav-group--primary">
+                    <li><a href="{% url 'web' %}" class="nav-link">Inicio</a></li>
+                    <li><a href="{% url 'movies' %}" class="nav-link">Películas</a></li>
+                    <li><a href="{% url 'series' %}" class="nav-link">Series</a></li>
+                    <li><a href="{% url 'list' %}" class="nav-link">Listas</a></li>
+                </ul>
+
+                <ul class="nav-group nav-group--auth">
+                    {% if user.is_authenticated %}
+                        <li>
+                            <form action="{% url 'logout' %}" method="post" class="nav-logout-form">
+                                {% csrf_token %}
+                                <button type="submit" class="nav-link nav-link--logout">Cerrar sesión</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}" class="nav-link nav-link--login">Iniciar sesión</a></li>
+                        <li><a href="{% url 'register' %}" class="nav-link nav-link--cta">Registrarse</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
     </header>
-    <main>
-        <!-- AQUÍ INYECTAMOS UN AGUJERO NEGRO QUE RELLENARÁN OTROS ARCHIVOS HTML -->
+
+    <!-- ======================================================
+         CONTENIDO PRINCIPAL
+         Las vistas internas heredan 'page-shell' automáticamente.
+         home.html sustituye la clase por 'landing-main'.
+         ====================================================== -->
+    <main class="{% block main_class %}site-main page-shell{% endblock %}">
         {% block contenido_dinamico %}{% endblock %}
     </main>
-    <footer>
-        <p>&copy; 2026 Gestor de Media. Todos los derechos reservados.</p>
+
+    <!-- ======================================================
+         FOOTER
+         ====================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <p class="footer-description">
+                        Tu espacio cinematográfico para descubrir nuevas historias, organizar tus
+                        películas y series favoritas, crear listas personalizadas y llevar el
+                        seguimiento de todo lo que ves o quieres ver.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Explorar</h3>
+                    <ul class="footer-links">
+                        <li><a href="{% url 'web' %}">Inicio</a></li>
+                        <li><a href="{% url 'movies' %}">Películas</a></li>
+                        <li><a href="{% url 'series' %}">Series</a></li>
+                        <li><a href="{% url 'list' %}">Listas</a></li>
+                        {% if not user.is_authenticated %}
+                            <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+                            <li><a href="{% url 'register' %}">Registrarse</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Información</h3>
+                    <ul class="footer-links">
+                        <li><a href="#politica-privacidad">Política de privacidad</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} Gestor de Media. Todos los derechos reservados.</p>
+            </div>
+        </div>
     </footer>
+
+    <!-- JavaScript vanilla mínimo: cabecera al hacer scroll, menú móvil y reveal suave -->
+    <script>
+        (function () {
+            document.documentElement.classList.add('js-ready');
+
+            const header = document.getElementById('site-header');
+            const toggle = document.getElementById('nav-toggle');
+            const nav = document.getElementById('main-nav');
+
+            if (header) {
+                const syncHeader = () => {
+                    header.classList.toggle('is-scrolled', window.scrollY > 24);
+                };
+                syncHeader();
+                window.addEventListener('scroll', syncHeader, { passive: true });
+            }
+
+            if (toggle && nav) {
+                const setMenuOpen = (isOpen) => {
+                    nav.classList.toggle('is-open', isOpen);
+                    toggle.classList.toggle('is-open', isOpen);
+                    toggle.setAttribute('aria-expanded', String(isOpen));
+                    toggle.setAttribute(
+                        'aria-label',
+                        isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+                    );
+                };
+
+                toggle.addEventListener('click', () => {
+                    setMenuOpen(!nav.classList.contains('is-open'));
+                });
+
+                nav.querySelectorAll('a, button').forEach((item) => {
+                    item.addEventListener('click', () => setMenuOpen(false));
+                });
+
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+                        setMenuOpen(false);
+                        toggle.focus();
+                    }
+                });
+
+                document.addEventListener('click', (event) => {
+                    if (
+                        nav.classList.contains('is-open') &&
+                        !nav.contains(event.target) &&
+                        !toggle.contains(event.target)
+                    ) {
+                        setMenuOpen(false);
+                    }
+                });
+            }
+
+            const revealItems = document.querySelectorAll('.reveal');
+            if (revealItems.length && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(
+                    (entries, obs) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+                );
+                revealItems.forEach((item) => observer.observe(item));
+            } else {
+                revealItems.forEach((item) => item.classList.add('is-visible'));
+            }
+        })();
+    </script>
 </body>
 </html>

@@ -39,5 +39,7 @@ urlpatterns = [
     path("movies/", views.view_movies, name="movies"),
     path("movie/<str:movie_id>/", views.view_movie_detail, name="movie_detail"),
     
-    path("series/", views.view_series, name="series")
+    path("series/", views.view_series, name="series"),
+
+    path("list/", views.view_movies, name="list"),
 ]
