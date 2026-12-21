@@ -44,7 +44,9 @@
                     <li><a href="{% url 'web' %}" class="nav-link">Inicio</a></li>
                     <li><a href="{% url 'movies' %}" class="nav-link">Películas</a></li>
                     <li><a href="{% url 'series' %}" class="nav-link">Series</a></li>
-                    <li><a href="{% url 'list' %}" class="nav-link">Listas</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'list' %}" class="nav-link">Listas</a></li>
+                    {% endif %}
                 </ul>
 
                 <ul class="nav-group nav-group--auth">

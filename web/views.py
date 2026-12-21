@@ -34,7 +34,82 @@ def view_movie_detail(request, movie_id):
     movie = get_object_or_404(Content, id=movie_id, type='movie')
     return render(request, 'movies/detail.html', {'movie': movie})
 
+# Add a new movie
+@permission_required('web.add_content', raise_exception=True)
+def add_movie(request):
+    if request.method == "POST":
+        form = ContentForm(request.POST)
+        if form.is_valid():
+            movie = form.save()
+            return redirect("movies")
+    else:
+        form = ContentForm()
+    return render(request, "movies/form.html", {"form": form})
+
+# Edit an existing movie
+@permission_required('web.change_content', raise_exception=True)
+def edit_movie(request, movie_id):
+    movie = get_object_or_404(Content, id=movie_id, type='movie')
+    if request.method == "POST":
+        form = ContentForm(request.POST, instance=movie)
+        if form.is_valid():
+            form.save()
+            return redirect("movie_detail", movie_id=movie.id)
+    else:
+        form = ContentForm(instance=movie)
+    return render(request, "movies/form.html", {"form": form})
+
+# Delete an existing movie
+@permission_required('web.delete_content', raise_exception=True)
+def delete_movie(request, movie_id):
+    movie = get_object_or_404(Content, id=movie_id, type='movie')
+    if request.method == "POST":
+        movie.delete()
+        return redirect("movies")
+    return render(request, "movies/confirm_delete.html", {"movie": movie})
+
 # View all series
 def view_series(request):
     all_series = Content.objects.filter(type='series')
     return render(request, 'series/list.html', {'series': all_series})
+
+# View details of a specific series
+def view_series_detail(request, series_id):
+    series = get_object_or_404(Content, id=series_id, type='series')
+    seasons = Season.objects.filter(content=series)
+    return render(request, 'series/detail.html', {'series': series, 'seasons': seasons})
+
+# Add a new series
+@permission_required('web.add_content', raise_exception=True)
+def add_series(request):
+    if request.method == "POST":
+        form = ContentForm(request.POST)
+        if form.is_valid():
+            series = form.save()
+            return redirect("series")
+    else:
+        form = ContentForm()
+    return render(request, "series/form.html", {"form": form})
+
+# Edit an existing series
+@permission_required('web.change_content', raise_exception=True)
+def edit_series(request, series_id):
+    series = get_object_or_404(Content, id=series_id, type='series')
+    if request.method == "POST":
+        form = ContentForm(request.POST, instance=series)
+        if form.is_valid():
+            form.save()
+            return redirect("series_detail", series_id=series.id)
+    else:
+        form = ContentForm(instance=series)
+    return render(request, "series/form.html", {"form": form})
+
+# Delete an existing series
+@permission_required('web.delete_content', raise_exception=True)
+def delete_series(request, series_id):
+    series = get_object_or_404(Content, id=series_id, type='series')
+    if request.method == "POST":
+        series.delete()
+        return redirect("series")
+    return render(request, "series/confirm_delete.html", {"series": series})
+

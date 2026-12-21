@@ -1,0 +1,13 @@
+<!-- HTML detalle de una serie -->
+
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+    <h2>Detalle de la Serie</h2>
+    <div class="series-detail">
+        <h3>{{ series.title }}</h3>
+        <p><strong>Descripción:</strong> {{ series.description }}</p>
+        <p><strong>Año:</strong> {{ series.year }}</p>
+        <p><strong>Género:</strong> {{ series.genre }}</p>
+        <p><strong>Duración:</strong> {{ series.duration }} minutos</p>
+    </div>
+{% endblock %}

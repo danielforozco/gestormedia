@@ -1,11 +1,11 @@
-<!-- HTML lista de todas las peliculas -->
+<!-- HTML lista de todas las series -->
 
 {% extends 'base.html' %}
 {% block contenido_dinamico %}
     <h2>Lista de Series
-        <!-- {% if perms.catalogo.add_libro %}
-            <a href="/libro/nuevo/" class="btn btn-primary">+</a>
-        {% endif %} -->
+        {% if perms.web.add_content %}
+            <a href="/series/add/" class="btn btn-primary">+</a>
+        {% endif %}
     </h2>
      
     {% if series|length == 0 %}
@@ -18,7 +18,8 @@
                     <th>Descripción</th>
                     <th>Año</th>
                     <th>Género</th>
-                    <!-- <th>Duración</th> -->
+                    <th>Duración</th>
+                    <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
@@ -28,7 +29,16 @@
                         <td>{{ series.description }}</td>
                         <td>{{ series.year }}</td>
                         <td>{{ series.genre }}</td>
-                        <!-- <td>{{ series.duration }}</td> -->
+                        <td>{{ series.duration }}</td>
+                        <td>
+                            <a href="/series/{{ series.id }}/">👁</a>
+                            {% if perms.web.change_content %}
+                                <a href="/series/{{ series.id }}/edit/">✏️</a>
+                            {% endif %}
+                            {% if perms.web.delete_content %}
+                                <a href="/series/{{ series.id }}/delete/">🗑️</a>
+                            {% endif %}
+                        </td>
                     </tr>
                 {% endfor %}
             </tbody>
