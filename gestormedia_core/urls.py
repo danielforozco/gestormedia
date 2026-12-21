@@ -48,5 +48,9 @@ urlpatterns = [
     path("series/<str:series_id>/edit/", views.edit_series, name="edit_series"),
     path("series/<str:series_id>/delete/", views.delete_series, name="delete_series"),
 
-    path("list/", views.view_movies, name="list"),
+    path("lists/", views.view_content_lists, name="lists"),
+    path("lists/add/", views.add_content_list, name="add_content_list"),
+    path("lists/<str:list_id>/", views.view_content_list_detail, name="content_list_detail"),
+    path("lists/<str:list_id>/edit/", views.edit_content_list, name="edit_content_list"),
+    path("lists/<str:list_id>/delete/", views.delete_content_list, name="delete_content_list"),
 ]

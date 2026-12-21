@@ -45,7 +45,7 @@
                     <li><a href="{% url 'movies' %}" class="nav-link">Películas</a></li>
                     <li><a href="{% url 'series' %}" class="nav-link">Series</a></li>
                     {% if user.is_authenticated %}
-                        <li><a href="{% url 'list' %}" class="nav-link">Listas</a></li>
+                        <li><a href="{% url 'lists' %}" class="nav-link">Listas</a></li>
                     {% endif %}
                 </ul>
 
@@ -95,7 +95,7 @@
                         <li><a href="{% url 'web' %}">Inicio</a></li>
                         <li><a href="{% url 'movies' %}">Películas</a></li>
                         <li><a href="{% url 'series' %}">Series</a></li>
-                        <li><a href="{% url 'list' %}">Listas</a></li>
+                        <li><a href="{% url 'lists' %}">Listas</a></li>
                         {% if not user.is_authenticated %}
                             <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
                             <li><a href="{% url 'register' %}">Registrarse</a></li>

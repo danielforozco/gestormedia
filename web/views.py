@@ -113,3 +113,50 @@ def delete_series(request, series_id):
         return redirect("series")
     return render(request, "series/confirm_delete.html", {"series": series})
 
+# View all content lists if admin or the user's own lists if not admin
+def view_content_lists(request):
+    if request.user.is_staff:
+        all_lists = ContentList.objects.all()
+    else:
+        all_lists = ContentList.objects.filter(user=request.user)
+    return render(request, 'lists/list.html', {'lists': all_lists})
+
+# View details of a specific content list
+def view_content_list_detail(request, list_id):
+    content_list = get_object_or_404(ContentList, id=list_id)
+    return render(request, 'lists/detail.html', {'content_list': content_list})
+
+# Add a new content list
+#@permission_required('web.add_contentlist', raise_exception=True)
+def add_content_list(request):
+    if request.method == "POST":
+        form = ContentListForm(request.POST)
+        if form.is_valid():
+            content_list = form.save()
+            return redirect("lists")
+    else:
+        form = ContentListForm()
+    return render(request, "lists/form.html", {"form": form})
+
+# Edit an existing content list
+#@permission_required('web.change_contentlist', raise_exception=True)
+def edit_content_list(request, list_id):
+    content_list = get_object_or_404(ContentList, id=list_id)
+    if request.method == "POST":
+        form = ContentListForm(request.POST, instance=content_list)
+        if form.is_valid():
+            form.save()
+            return redirect("content_list_detail", list_id=content_list.id)
+    else:
+        form = ContentListForm(instance=content_list)
+    return render(request, "lists/form.html", {"form": form})
+
+# Delete an existing content list
+#@permission_required('web.delete_contentlist', raise_exception=True)
+def delete_content_list(request, list_id):
+    content_list = get_object_or_404(ContentList, id=list_id)
+    if request.method == "POST":
+        content_list.delete()
+        return redirect("lists")
+    return render(request, "lists/confirm_delete.html", {"content_list": content_list})
+

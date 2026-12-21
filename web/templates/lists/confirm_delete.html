@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+<form method="POST">
+    {% csrf_token %} <!-- ESCUDO ANTI-HACKERS OBLIGATORIO -->
+    <p>
+        ¿Está seguro de que desea borrar la lista de contenidos "{{ content_list.name }}"?
+    </p>
+    <a href="/lists/" class="btn btn-secondary">Cancelar</a>
+    <button type="submit">Sí, borrar</button>
+</form>
+{% endblock %}

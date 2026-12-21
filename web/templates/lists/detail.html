@@ -1,0 +1,21 @@
+<!-- HTML detalle de una lista de contenidos -->
+
+{% extends 'base.html' %}
+{% block contenido_dinamico %}
+    <h2>Detalle de la Lista: {{ content_list.name }}</h2>
+    <p><strong>Descripción:</strong> {{ content_list.description }}</p>
+    <p><strong>Fecha de creación:</strong> {{ content_list.created_at }}</p>
+
+    <h3>Contenido en la Lista</h3>
+    {% if content_list.contents.all|length == 0 %}
+        <p>No hay contenido en esta lista.</p>
+    {% else %}
+        <ul>
+            {% for content in content_list.contents.all %}
+                <li>{{ content.title }} ({{ content.type }})</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="/lists/">Volver a todas las listas</a>
+{% endblock %}

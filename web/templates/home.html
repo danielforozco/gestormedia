@@ -23,7 +23,8 @@
 
                 <div class="hero-actions">
                     <a href="{% url 'movies' %}" class="btn btn-primary">Explorar películas</a>
-                    <a href="{% if user.is_authenticated %}{% url 'list' %}{% else %}{% url 'register' %}{% endif %}" class="btn btn-secondary">
+                    <a href="{% url 'series' %}" class="btn btn-primary">Explorar series</a>
+                    <a href="{% if user.is_authenticated %}{% url 'add_content_list' %}{% else %}{% url 'register' %}{% endif %}" class="btn btn-secondary">
                         Crear mi colección
                     </a>
                 </div>
@@ -387,11 +388,11 @@
                         Crea colecciones personalizadas y organiza tus películas y series como quieras.
                     </p>
                 </div>
-                <a href="{% url 'list' %}" class="text-link">Explorar listas <span aria-hidden="true">&rarr;</span></a>
+                <a href="{% url 'lists' %}" class="text-link">Explorar listas <span aria-hidden="true">&rarr;</span></a>
             </div>
 
             <div class="lists-grid">
-                <a href="{% url 'list' %}" class="list-card reveal">
+                <a href="{% url 'lists' %}" class="list-card reveal">
                     <div class="list-stack" aria-hidden="true">
                         <div class="mini-poster poster-theme--interstellar"></div>
                         <div class="mini-poster poster-theme--godfather"></div>
@@ -403,7 +404,7 @@
                     </div>
                 </a>
 
-                <a href="{% url 'list' %}" class="list-card reveal">
+                <a href="{% url 'lists' %}" class="list-card reveal">
                     <div class="list-stack" aria-hidden="true">
                         <div class="mini-poster poster-theme--parasite"></div>
                         <div class="mini-poster poster-theme--bladerunner"></div>
@@ -415,7 +416,7 @@
                     </div>
                 </a>
 
-                <a href="{% url 'list' %}" class="list-card reveal">
+                <a href="{% url 'lists' %}" class="list-card reveal">
                     <div class="list-stack" aria-hidden="true">
                         <div class="mini-poster poster-theme--severance"></div>
                         <div class="mini-poster poster-theme--dark"></div>
@@ -427,7 +428,7 @@
                     </div>
                 </a>
 
-                <a href="{% url 'list' %}" class="list-card list-card--wide reveal">
+                <a href="{% url 'lists' %}" class="list-card list-card--wide reveal">
                     <div class="list-stack" aria-hidden="true">
                         <div class="mini-poster poster-theme--classic"></div>
                         <div class="mini-poster poster-theme--godfather"></div>
@@ -439,7 +440,7 @@
                     </div>
                 </a>
 
-                <a href="{% url 'list' %}" class="list-card list-card--wide reveal">
+                <a href="{% url 'lists' %}" class="list-card list-card--wide reveal">
                     <div class="list-stack" aria-hidden="true">
                         <div class="mini-poster poster-theme--breakingbad"></div>
                         <div class="mini-poster poster-theme--chernobyl"></div>
