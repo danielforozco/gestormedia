@@ -1,13 +1,56 @@
 <!-- HTML detalle de una película -->
 
 {% extends 'base.html' %}
+
 {% block contenido_dinamico %}
-    <h2>Detalle de la Película</h2>
     <div class="movie-detail">
-        <h3>{{ movie.title }}</h3>
-        <p><strong>Descripción:</strong> {{ movie.description }}</p>
-        <p><strong>Año:</strong> {{ movie.year }}</p>
-        <p><strong>Género:</strong> {{ movie.genre }}</p>
-        <p><strong>Duración:</strong> {{ movie.duration }} minutos</p>
+
+        <!-- Header & Actions -->
+        <header style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0;">Detalle de la Película</h2>
+
+            {% if perms.web.change_content or perms.web.delete_content %}
+                <div style="display: inline-flex; gap: 0.5rem;">
+                    {% if perms.web.change_content %}
+                        <a href="{% url 'edit_movie' movie.id %}" class="btn btn-secondary">Editar</a>
+                    {% endif %}
+                    {% if perms.web.delete_content %}
+                        <a href="{% url 'delete_movie' movie.id %}" class="btn btn-secondary">Borrar</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </header>
+
+        <!-- Title & Basic Info -->
+        <section style="margin-bottom: 1.75rem;">
+            <h3 style="margin-bottom: 0.5rem;">
+                <a href="{% url 'movies' %}#movie-{{ movie.id }}">{{ movie.title }}</a>
+            </h3>
+            <p class="media-card__meta">
+                <span>{{ movie.release_date|date:"d M Y" }}</span>
+                <span class="meta-dot"></span>
+                <span>{{ movie.duration }} minutos</span>
+                <span class="meta-dot"></span>
+                <span>{{ movie.genres.all|join:", "|default:"Sin género" }}</span>
+            </p>
+        </section>
+
+        <!-- Synopsis -->
+        <section style="margin-bottom: 1.75rem;">
+            <h4 style="margin-bottom: 0.4rem;">Sinopsis</h4>
+            <p>{{ movie.description }}</p>
+        </section>
+
+        <!-- Cast -->
+        <section style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 0.4rem;">Reparto</h4>
+            <p>{{ movie.actors.all|join:", "|default:"Sin actores registrados" }}</p>
+        </section>
+
+        <!-- Back Navigation -->
+        <p>
+            <a href="{% url 'movies' %}#movie-{{ movie.id }}" class="text-link">&larr; Volver a la lista</a>
+        </p>
+
     </div>
 {% endblock %}

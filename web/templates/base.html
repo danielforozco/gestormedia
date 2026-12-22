@@ -51,6 +51,9 @@
 
                 <ul class="nav-group nav-group--auth">
                     {% if user.is_authenticated %}
+                        <li> 
+                            <span class="nav-link nav-link--user">Hola, {{ user.username }}</span>
+                        </li>
                         <li>
                             <form action="{% url 'logout' %}" method="post" class="nav-logout-form">
                                 {% csrf_token %}
