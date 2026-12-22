@@ -93,19 +93,44 @@ class EpisodeForm(forms.ModelForm):
         }
 
 class ContentListForm(forms.ModelForm):
+    movies = forms.ModelMultipleChoiceField(
+        queryset=Content.objects.filter(type='movie'),
+        required=False,
+        label='Películas',
+        widget=forms.SelectMultiple(),
+    )
+    series = forms.ModelMultipleChoiceField(
+        queryset=Content.objects.filter(type='series'),
+        required=False,
+        label='Series',
+        widget=forms.SelectMultiple(),
+    )
+
     class Meta:
         model = ContentList
-        fields = ['name', 'user', 'contents']
+        fields = ['name', 'description']
         labels = {
             'name': 'Nombre de la lista',
-            'user': 'Usuario',
-            'contents': 'Contenido',
+            'description': 'Descripción de la lista',
         }
         widgets = {
             'name': forms.TextInput(attrs={'placeholder': 'e.g., My Favorite Movies'}),
-            'user': forms.Select(),
-            'contents': forms.SelectMultiple(),
+            'description': forms.Textarea(attrs={'placeholder': 'Brief description of the list'}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance and not self.instance._state.adding:
+            self.fields['movies'].initial = self.instance.contents.filter(type='movie')
+            self.fields['series'].initial = self.instance.contents.filter(type='series')
+
+    def save(self, commit=True):
+        content_list = super().save(commit=commit)
+        if commit:
+            selected = self.cleaned_data['movies'] | self.cleaned_data['series']
+            content_list.contents.set(selected)
+        return content_list
+
 
 class CustomLoginForm(AuthenticationForm):
     error_messages = {

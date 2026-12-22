@@ -145,7 +145,11 @@ def add_content_list(request):
     if request.method == "POST":
         form = ContentListForm(request.POST)
         if form.is_valid():
-            content_list = form.save()
+            content_list = form.save(commit=False)
+            content_list.user = request.user
+            content_list.save()
+            selected = form.cleaned_data['movies'] | form.cleaned_data['series']
+            content_list.contents.set(selected)
             return redirect("lists")
     else:
         form = ContentListForm()

@@ -8,7 +8,52 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
+
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+EN_VERCEL = "VERCEL" in os.environ
+
+# 1. Configuramos siempre la salida por consola
+handlers = {
+    "consola": {
+        "class": "logging.StreamHandler",
+        "formatter": "simple",
+    }
+}
+
+# 2. Si estamos en local, añadimos también el archivo de texto
+if not EN_VERCEL:
+    LOG_DIR = BASE_DIR / "logs"
+    LOG_DIR.mkdir(exist_ok=True)
+    handlers["archivo"] = {
+        "class": "logging.FileHandler",
+        "filename": LOG_DIR / "app.log",
+        "formatter": "simple",
+    }
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {
+            "format": "[{asctime}] {levelname} - {message}",
+            "style": "{",
+        },
+    },
+    "handlers": handlers,
+    "loggers": {
+        "mi_app": {
+            "handlers": list(handlers.keys()),  # Usa ["consola", "archivo"] en local y ["consola"] en Vercel
+            "level": "INFO",
+        },
+    },
+}
+
 """
+
+
 
 from pathlib import Path
 # Add these at the top of your settings.py

@@ -1,21 +1,81 @@
 <!-- HTML detalle de una lista de contenidos -->
 
 {% extends 'base.html' %}
+
 {% block contenido_dinamico %}
-    <h2>Detalle de la Lista: {{ content_list.name }}</h2>
-    <p><strong>Descripción:</strong> {{ content_list.description }}</p>
-    <p><strong>Fecha de creación:</strong> {{ content_list.created_at }}</p>
+    <div class="list-detail">
 
-    <h3>Contenido en la Lista</h3>
-    {% if content_list.contents.all|length == 0 %}
-        <p>No hay contenido en esta lista.</p>
-    {% else %}
-        <ul>
-            {% for content in content_list.contents.all %}
-                <li>{{ content.title }} ({{ content.type }})</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
+        <!-- Header & Actions -->
+        <header style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0;">Detalle de la Lista</h2>
 
-    <a href="/lists/">Volver a todas las listas</a>
+            {% if user == content_list.user or user.is_staff %}
+                <div style="display: inline-flex; gap: 0.5rem;">
+                    <a href="{% url 'edit_content_list' content_list.id %}" class="btn btn-secondary">Editar</a>
+                    <a href="{% url 'delete_content_list' content_list.id %}" class="btn btn-secondary">Borrar</a>
+                </div>
+            {% endif %}
+        </header>
+
+        <!-- Title & Basic Info -->
+        <section style="margin-bottom: 1.75rem;">
+            <h3 style="margin-bottom: 0.5rem;">
+                <a href="{% url 'lists' %}#list-{{ content_list.id }}">{{ content_list.name }}</a>
+            </h3>
+            <p class="media-card__meta">
+                <span>{{ content_list.creation_date|date:"d M Y" }}</span>
+                <span class="meta-dot"></span>
+                <span>Creada por {{ content_list.user.username }}</span>
+                <span class="meta-dot"></span>
+                <span>{{ content_list.contents.count }} elementos</span>
+            </p>
+        </section>
+
+        <!-- Description -->
+        <section style="margin-bottom: 1.75rem;">
+            <h4 style="margin-bottom: 0.4rem;">Descripción</h4>
+            <p>{{ content_list.description|default:"Sin descripción" }}</p>
+        </section>
+
+        <!-- Contents in the List -->
+        <section style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 0.6rem;">Contenido en la Lista</h4>
+            {% if content_list.contents.all %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Tipo</th>
+                            <th>Año</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for content in content_list.contents.all %}
+                            <tr>
+                                <td>{{ content.title }}</td>
+                                <td>{{ content.get_type_display }}</td>
+                                <td>{{ content.release_date|date:"Y" }}</td>
+                                <td>
+                                    {% if content.type == 'movie' %}
+                                        <a href="{% url 'movie_detail' content.id %}" class="text-link">Ver película &rarr;</a>
+                                    {% else %}
+                                        <a href="{% url 'series_detail' content.id %}" class="text-link">Ver serie &rarr;</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No hay contenido en esta lista.</p>
+            {% endif %}
+        </section>
+
+        <!-- Back Navigation -->
+        <p>
+            <a href="{% url 'lists' %}#list-{{ content_list.id }}" class="text-link">&larr; Volver a todas las listas</a>
+        </p>
+
+    </div>
 {% endblock %}

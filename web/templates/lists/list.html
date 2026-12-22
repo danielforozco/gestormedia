@@ -1,11 +1,12 @@
 <!-- HTML lista de todas las listas de contenido -->
 
 {% extends 'base.html' %}
+
 {% block contenido_dinamico %}
     <h2>Listas de Contenido Personalizadas
-            <a href="/lists/add/" class="btn btn-primary">+</a>
+        <a href="{% url 'add_content_list' %}" class="btn btn-primary">+</a>
     </h2>
-     
+
     {% if lists|length == 0 %}
         <p>No hay listas disponibles.</p>
     {% else %}
@@ -15,24 +16,28 @@
                     <th>Nombre</th>
                     <th>Descripción</th>
                     <th>Fecha de creación</th>
-                    <th>Creador</th>
+                    {% if perms.web.add_content %}
+                        <th>Usuario</th>
+                    {% endif %} 
                     <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
                 {% for list in lists %}
-                    <tr>
-                        <td>{{ list.name }}</td>
-                        <td>{{ list.description }}</td>
-                        <td>{{ list.created_at }}</td>
-                        <td>{{ list.creator.username }}</td>
+                    <tr id="list-{{ list.id }}" style="scroll-margin-top: 100px;">
                         <td>
-                            <a href="/lists/{{ list.id }}/">👁</a>
-                            {% if perms.web.change_content %}
-                                <a href="/lists/{{ list.id }}/edit/">✏️</a>
-                            {% endif %}
-                            {% if perms.web.delete_content %}
-                                <a href="/lists/{{ list.id }}/delete/">🗑️</a>
+                            <a href="{% url 'content_list_detail' list.id %}">{{ list.name }}</a>
+                        </td>
+                        <td>{{ list.description|default:"Sin descripción" }}</td>
+                        <td>{{ list.creation_date|date:"d M Y" }}</td>
+                        {% if perms.web.add_content %}
+                            <td>{{ list.user.username }}</td>
+                        {% endif %}
+                        <td>
+                            <a href="{% url 'content_list_detail' list.id %}">👁</a>
+                            {% if user == list.user or user.is_staff %}
+                                <a href="{% url 'edit_content_list' list.id %}">✏️</a>
+                                <a href="{% url 'delete_content_list' list.id %}">🗑️</a>
                             {% endif %}
                         </td>
                     </tr>
@@ -41,5 +46,4 @@
         </table>
         <p>Total de listas: {{ lists|length }}</p>
     {% endif %}
-
 {% endblock %}

@@ -3,6 +3,22 @@ from django.conf import settings
 from django.utils import timezone
 from django.db import models
 
+""" import logging
+from django.http import HttpResponse
+
+logger = logging.getLogger(__name__)
+
+def inicio(request):
+    logger.info("Alguien ha entrado en la página de inicio")
+    
+    try:
+        resultado = 10 / 0  # Provocamos un fallo de ejemplo
+    except ZeroDivisionError:
+        logger.error("¡Error! Se intentó dividir por cero")
+        return HttpResponse("Hubo un error, pero el servidor sigue vivo", status=500)
+
+    return HttpResponse("Todo perfecto") """
+
 # Models for the media library application
 
 class Genre(models.Model):
