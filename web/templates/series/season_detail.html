@@ -1,0 +1,46 @@
+<!-- HTML detalle de una temporada de una serie en específico -->
+
+{% extends 'base.html' %}
+
+{% block contenido_dinamico %}
+    <div class="season-detail">
+
+        <!-- Header -->
+        <header style="margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0;">Temporada {{ season.season_number }}: {{ season.title }}</h2>
+        </header>
+
+        <!-- Basic Info -->
+        <section style="margin-bottom: 1.75rem;">
+            <h3 style="margin-bottom: 0.5rem;">
+                <a href="{% url 'series_detail' series.id %}">{{ series.title }}</a>
+            </h3>
+            <p class="media-card__meta">
+                <span>{{ season.release_date|date:"d M Y" }}</span>
+                <span class="meta-dot"></span>
+                <span>{{ season.duration }} minutos</span>
+                <span class="meta-dot"></span>
+                <span>Temporada {{ season.season_number }}</span>
+            </p>
+        </section>
+
+        <!-- Synopsis -->
+        <section style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 0.4rem;">Descripción</h4>
+            <p>{{ season.description }}</p>
+        </section>
+
+        <!-- Episodes link -->
+        <section style="margin-bottom: 2rem;">
+            <a href="{% url 'season_episodes' series.id season.id %}" class="btn btn-primary">
+                Ver episodios ({{ season.episodes.count }})
+            </a>
+        </section>
+
+        <!-- Back Navigation -->
+        <p>
+            <a href="{% url 'series_detail' series.id %}" class="text-link">&larr; Volver a {{ series.title }}</a>
+        </p>
+
+    </div>
+{% endblock %}

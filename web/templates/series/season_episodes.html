@@ -1,0 +1,54 @@
+<!-- HTML para mostrar los episodios de una temporada de una serie en específico -->
+
+{% extends 'base.html' %}
+
+{% block contenido_dinamico %}
+    <div class="episodes-list">
+
+        <!-- Header -->
+        <header style="margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0.35rem;">
+                Episodios — {{ series.title }} (Temporada {{ season.season_number }})
+            </h2>
+            <p class="media-card__meta">
+                <span>{{ season.title }}</span>
+                <span class="meta-dot"></span>
+                <span>{{ episodes|length }} episodios</span>
+            </p>
+        </header>
+
+        <!-- Episodes Table -->
+        {% if episodes %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Descripción</th>
+                        <th>Fecha de estreno</th>
+                        <th>Duración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for episode in episodes %}
+                        <tr>
+                            <td>{{ episode.episode_number }}</td>
+                            <td>{{ episode.title }}</td>
+                            <td>{{ episode.description }}</td>
+                            <td>{{ episode.release_date|date:"d M Y" }}</td>
+                            <td>{{ episode.duration }} min</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="margin-bottom: 1.5rem;">No hay episodios registrados para esta temporada.</p>
+        {% endif %}
+
+        <!-- Back Navigation -->
+        <p>
+            <a href="{% url 'season_detail' series.id season.id %}" class="text-link">&larr; Volver a la temporada {{ season.season_number }}</a>
+        </p>
+
+    </div>
+{% endblock %}

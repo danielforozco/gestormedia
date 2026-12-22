@@ -47,6 +47,8 @@ urlpatterns = [
     path("series/<str:series_id>/", views.view_series_detail, name="series_detail"),
     path("series/<str:series_id>/edit/", views.edit_series, name="edit_series"),
     path("series/<str:series_id>/delete/", views.delete_series, name="delete_series"),
+    path("series/<str:series_id>/season/<str:season_id>/", views.view_season_detail, name="season_detail"),
+    path("series/<str:series_id>/season/<str:season_id>/episodes/", views.view_season_episodes, name="season_episodes"),
 
     path("lists/", views.view_content_lists, name="lists"),
     path("lists/add/", views.add_content_list, name="add_content_list"),

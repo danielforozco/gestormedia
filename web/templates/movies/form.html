@@ -7,7 +7,7 @@
     {{ form.as_p }}
     <div style="display: inline-flex; gap: 0.75rem; margin-top: 0.5rem;">
         <button type="submit">Guardar</button>
-        {% if form.instance.pk %}
+        {% if form.instance.title %}
             <a href="{% url 'movie_detail' form.instance.pk %}" class="btn btn-secondary">Cancelar</a>
         {% else %}
             <a href="{% url 'movies' %}" class="btn btn-secondary">Cancelar</a>

@@ -1,13 +1,89 @@
 <!-- HTML detalle de una serie -->
 
 {% extends 'base.html' %}
+
 {% block contenido_dinamico %}
-    <h2>Detalle de la Serie</h2>
     <div class="series-detail">
-        <h3>{{ series.title }}</h3>
-        <p><strong>Descripción:</strong> {{ series.description }}</p>
-        <p><strong>Año:</strong> {{ series.year }}</p>
-        <p><strong>Género:</strong> {{ series.genre }}</p>
-        <p><strong>Duración:</strong> {{ series.duration }} minutos</p>
+
+        <!-- Header & Actions -->
+        <header style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+            <h2 style="margin-bottom: 0;">Detalle de la Serie</h2>
+
+            {% if perms.web.change_content or perms.web.delete_content %}
+                <div style="display: inline-flex; gap: 0.5rem;">
+                    {% if perms.web.change_content %}
+                        <a href="{% url 'edit_series' series.id %}" class="btn btn-secondary">Editar</a>
+                    {% endif %}
+                    {% if perms.web.delete_content %}
+                        <a href="{% url 'delete_series' series.id %}" class="btn btn-secondary">Borrar</a>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </header>
+
+        <!-- Title & Basic Info -->
+        <section style="margin-bottom: 1.75rem;">
+            <h3 style="margin-bottom: 0.5rem;">
+                <a href="{% url 'series' %}#series-{{ series.id }}">{{ series.title }}</a>
+            </h3>
+            <p class="media-card__meta">
+                <span>{{ series.release_date|date:"d M Y" }}</span>
+                <span class="meta-dot"></span>
+                <span>{{ series.duration }} minutos</span>
+                <span class="meta-dot"></span>
+                <span>{{ series.genres.all|join:", "|default:"Sin género" }}</span>
+            </p>
+        </section>
+
+        <!-- Synopsis -->
+        <section style="margin-bottom: 1.75rem;">
+            <h4 style="margin-bottom: 0.4rem;">Sinopsis</h4>
+            <p>{{ series.description }}</p>
+        </section>
+
+        <!-- Cast -->
+        <section style="margin-bottom: 1.75rem;">
+            <h4 style="margin-bottom: 0.4rem;">Reparto</h4>
+            <p>{{ series.actors.all|join:", "|default:"Sin actores registrados" }}</p>
+        </section>
+
+        <!-- Seasons -->
+        <section style="margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 0.6rem;">Temporadas</h4>
+            {% if seasons %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Título</th>
+                            <th>Fecha de estreno</th>
+                            <th>Duración</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for season in seasons %}
+                            <tr>
+                                <td>{{ season.season_number }}</td>
+                                <td>{{ season.title }}</td>
+                                <td>{{ season.release_date|date:"d M Y" }}</td>
+                                <td>{{ season.duration }} min</td>
+                                <td>
+                                    <a href="{% url 'season_detail' series.id season.id %}" class="text-link">Ver temporada &rarr;</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>No hay temporadas registradas para esta serie.</p>
+            {% endif %}
+        </section>
+
+        <!-- Back Navigation -->
+        <p>
+            <a href="{% url 'series' %}#series-{{ series.id }}" class="text-link">&larr; Volver a la lista</a>
+        </p>
+
     </div>
 {% endblock %}

@@ -1,49 +1,44 @@
 <!-- HTML lista de todas las series -->
 
 {% extends 'base.html' %}
+
 {% block contenido_dinamico %}
     <h2>Lista de Series
         {% if perms.web.add_content %}
-            <a href="/series/add/" class="btn btn-primary">+</a>
+            <a href="{% url 'add_series' %}" class="btn btn-primary">+</a>
         {% endif %}
     </h2>
-     
+
     {% if series|length == 0 %}
         <p>No hay series disponibles.</p>
     {% else %}
-        <table>
-            <thead>
-                <tr>
-                    <th>Título</th>
-                    <th>Descripción</th>
-                    <th>Año</th>
-                    <th>Género</th>
-                    <th>Duración</th>
-                    <th>Acciones</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for series in series %}
-                    <tr>
-                        <td>{{ series.title }}</td>
-                        <td>{{ series.description }}</td>
-                        <td>{{ series.year }}</td>
-                        <td>{{ series.genre }}</td>
-                        <td>{{ series.duration }}</td>
-                        <td>
-                            <a href="/series/{{ series.id }}/">👁</a>
-                            {% if perms.web.change_content %}
-                                <a href="/series/{{ series.id }}/edit/">✏️</a>
-                            {% endif %}
-                            {% if perms.web.delete_content %}
-                                <a href="/series/{{ series.id }}/delete/">🗑️</a>
-                            {% endif %}
-                        </td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-        <p>Total de series: {{ series|length }}</p>
-    {% endif %}
+        <div class="media-grid">
+            {% for item in series %}
+                <article class="media-card" id="series-{{ item.id }}" style="scroll-margin-top: 100px;">
+                    <a href="{% url 'series_detail' item.id %}" class="media-card__link" aria-label="{{ item.title }}, {{ item.release_date|date:'Y' }}, {{ item.genres.all|join:', ' }}">
+                        <div class="poster-frame">
+                            <div class="poster-art poster-theme--dark">
+                                <span class="poster-art__kicker">{{ item.release_date|date:"Y" }}</span>
+                                <span class="poster-art__title">{{ item.title }}</span>
+                            </div>
+                            <div class="poster-overlay">
+                                <span class="poster-overlay__badge">{{ item.genres.all|join:" / "|default:"Sin género" }}</span>
+                                <span class="poster-overlay__cta">Ver detalles</span>
+                            </div>
+                        </div>
+                        <div class="media-card__info">
+                            <h3 class="media-card__title">{{ item.title }}</h3>
+                            <p class="media-card__meta">
+                                <span>{{ item.release_date|date:"Y" }}</span>
+                                <span class="meta-dot"></span>
+                                <span>{{ item.genres.all|join:" / "|default:"Sin género" }}</span>
+                            </p>
+                        </div>
+                    </a>
+                </article>
+            {% endfor %}
+        </div>
 
+        <p style="margin-top: 2rem;">Total de series: {{ series|length }}</p>
+    {% endif %}
 {% endblock %}

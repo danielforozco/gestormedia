@@ -113,6 +113,19 @@ def delete_series(request, series_id):
         return redirect("series")
     return render(request, "series/confirm_delete.html", {"series": series})
 
+# View details of a specific season
+def view_season_detail(request, series_id, season_id):
+    series = get_object_or_404(Content, id=series_id, type='series')
+    season = get_object_or_404(Season, id=season_id, content=series)
+    return render(request, 'series/season_detail.html', {'series': series, 'season': season})
+
+# View all episodes of a specific season
+def view_season_episodes(request, series_id, season_id):
+    series = get_object_or_404(Content, id=series_id, type='series')
+    season = get_object_or_404(Season, id=season_id, content=series)
+    episodes = Episode.objects.filter(season=season)
+    return render(request, 'series/season_episodes.html', {'series': series, 'season': season, 'episodes': episodes})
+
 # View all content lists if admin or the user's own lists if not admin
 def view_content_lists(request):
     if request.user.is_staff:

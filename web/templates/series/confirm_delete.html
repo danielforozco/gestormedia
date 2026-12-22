@@ -1,11 +1,14 @@
+<!-- HTML para confirmar la eliminación de una serie -->
+
 {% extends 'base.html' %}
+
 {% block contenido_dinamico %}
 <form method="POST">
-    {% csrf_token %} <!-- ESCUDO ANTI-HACKERS OBLIGATORIO -->
+    {% csrf_token %}
     <p>
         ¿Está seguro de que desea borrar la serie "{{ series.title }}"?
     </p>
-    <a href="/series/" class="btn btn-secondary">Cancelar</a>
+    <a href="{% url 'series_detail' series.id %}" class="btn btn-secondary">Cancelar</a>
     <button type="submit">Sí, borrar</button>
 </form>
 {% endblock %}
