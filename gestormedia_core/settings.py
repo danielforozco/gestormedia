@@ -9,8 +9,23 @@ https://docs.djangoproject.com/en/6.1/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 
+
+
+"""
+
+
+
 import os
 from pathlib import Path
+from urllib.parse import urlparse, parse_qsl
+# Add these at the top of your settings.py
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 EN_VERCEL = "VERCEL" in os.environ
@@ -50,22 +65,6 @@ LOGGING = {
         },
     },
 }
-
-"""
-
-
-
-from pathlib import Path
-# Add these at the top of your settings.py
-import os
-from urllib.parse import urlparse, parse_qsl
-
-try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
-    pass
-
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
